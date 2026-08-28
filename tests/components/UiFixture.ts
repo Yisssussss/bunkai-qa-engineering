@@ -17,6 +17,7 @@
 import type { TestContextOptions } from '@TestContext';
 
 import { LoginPage } from '@ui/LoginPage';
+import { ProjectExplorerPage } from '@ui/ProjectExplorerPage';
 import { UiBase } from '@ui/UiBase';
 
 // ============================================
@@ -27,10 +28,14 @@ export class UiFixture extends UiBase {
   /** Login page component - handles authentication flows */
   readonly login: LoginPage;
 
+  /** Project explorer component - environments panel (list/add/rename/remove) */
+  readonly projectExplorer: ProjectExplorerPage;
+
   constructor(options: TestContextOptions) {
     super(options);
 
     // All components receive the same options (same page context)
     this.login = new LoginPage(options);
+    this.projectExplorer = new ProjectExplorerPage(options);
   }
 }

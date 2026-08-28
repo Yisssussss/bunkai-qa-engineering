@@ -9,7 +9,7 @@
  *   - Import directo: import { DataFactory } from '@DataFactory'
  */
 
-import type { TestAtc, TestCredentials, TestUser } from './types';
+import type { TestAtc, TestCredentials, TestProject, TestUser, TestWorkspace } from './types';
 
 import { faker } from '@faker-js/faker';
 
@@ -89,6 +89,36 @@ export class DataFactory {
       description: faker.lorem.sentence(),
       ...overrides,
     };
+  }
+
+  /**
+   * Genera datos de un Workspace único (nombre + slug).
+   */
+  static createWorkspace(overrides?: Partial<TestWorkspace>): TestWorkspace {
+    const id = this.uniqueId();
+    return {
+      name: `QA Workspace ${id}`,
+      slug: `qa-ws-${id}`.toLowerCase(),
+      ...overrides,
+    };
+  }
+
+  /**
+   * Genera datos de un Project único (nombre + descripción opcional).
+   */
+  static createProject(overrides?: Partial<TestProject>): TestProject {
+    return {
+      name: `QA Project ${this.uniqueId()}`,
+      description: 'Created by an automated test — safe to delete.',
+      ...overrides,
+    };
+  }
+
+  /**
+   * Genera un nombre de Environment único (1-50 chars, trims to something sane).
+   */
+  static createEnvironmentName(prefix = 'env'): string {
+    return `${prefix}-${faker.string.alphanumeric(8).toLowerCase()}`;
   }
 }
 

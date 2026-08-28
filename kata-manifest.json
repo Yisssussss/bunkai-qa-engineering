@@ -1,12 +1,12 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-06-29T05:32:45.149Z",
+  "generatedAt": "2026-08-28T20:49:05.024Z",
   "components": {
     "api": [
       {
         "name": "AtcApi",
         "file": "AtcApi.ts",
-        "relativePath": "tests/components/api/AtcApi.ts",
+        "relativePath": "tests\\components\\api\\AtcApi.ts",
         "atcs": [
           {
             "id": "BK-201",
@@ -28,7 +28,7 @@
       {
         "name": "AuthApi",
         "file": "AuthApi.ts",
-        "relativePath": "tests/components/api/AuthApi.ts",
+        "relativePath": "tests\\components\\api\\AuthApi.ts",
         "atcs": [
           {
             "id": "BK-101",
@@ -41,13 +41,35 @@
             "line": 114
           }
         ]
+      },
+      {
+        "name": "EnvironmentApi",
+        "file": "EnvironmentApi.ts",
+        "relativePath": "tests\\components\\api\\EnvironmentApi.ts",
+        "atcs": [
+          {
+            "id": "BK-190",
+            "method": "listEnvironments",
+            "line": 86
+          },
+          {
+            "id": "BK-192",
+            "method": "createEnvironment",
+            "line": 114
+          },
+          {
+            "id": "BK-192",
+            "method": "createDuplicateEnvironment",
+            "line": 146
+          }
+        ]
       }
     ],
     "ui": [
       {
         "name": "LoginPage",
         "file": "LoginPage.ts",
-        "relativePath": "tests/components/ui/LoginPage.ts",
+        "relativePath": "tests\\components\\ui\\LoginPage.ts",
         "atcs": [
           {
             "id": "BK-101",
@@ -60,15 +82,27 @@
             "line": 109
           }
         ]
+      },
+      {
+        "name": "ProjectExplorerPage",
+        "file": "ProjectExplorerPage.ts",
+        "relativePath": "tests\\components\\ui\\ProjectExplorerPage.ts",
+        "atcs": [
+          {
+            "id": "BK-196",
+            "method": "createRenameDeleteEnvironment",
+            "line": 85
+          }
+        ]
       }
     ]
   },
   "preconditions": [],
   "summary": {
-    "totalComponents": 3,
-    "totalATCs": 7,
-    "apiComponents": 2,
-    "uiComponents": 1,
+    "totalComponents": 5,
+    "totalATCs": 11,
+    "apiComponents": 3,
+    "uiComponents": 2,
     "preconditionModules": 0
   }
 }

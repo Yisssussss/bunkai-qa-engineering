@@ -39,6 +39,22 @@ export interface TestAtc {
   description?: string
 }
 
+/**
+ * Minimal Workspace test data (name + slug).
+ */
+export interface TestWorkspace {
+  name: string
+  slug: string
+}
+
+/**
+ * Minimal Project test data (name + optional description).
+ */
+export interface TestProject {
+  name: string
+  description?: string
+}
+
 // ============================================
 // Auth/Fixture State Types
 // ============================================
